@@ -173,6 +173,11 @@ static Test tests[] = {
 
   // Case-folded literals
   { "[Aa]", "litfold{a}" },
+  { "(?i)k", "litfold{k}" },
+  { "(?i)s", "litfold{s}" },
+  { "(?i)\\x{212A}", "litfold{k}" },
+  { "(?i)\\x{17F}", "litfold{s}" },
+  { "(?i)\\x{E9}", "litfold{\\xE9}" },
 
   // Strings
   { "abcde", "str{abcde}" },
