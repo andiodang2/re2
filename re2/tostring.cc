@@ -130,6 +130,12 @@ static void AppendLiteral(std::string *t, Rune r, bool foldcase) {
   if (r != 0 && r < 0x80 && strchr("(){}[]*+?|.^$\\", r)) {
     t->append(1, '\\');
     t->append(1, static_cast<char>(r));
+  } else if (foldcase && !('a' <= r && r <= 'z' && r != 'k' && r != 's')) {
+    // Preserve fold equivalents beyond the ASCII pair (e.g. U+212A
+    // folds to k and U+017F folds to s) and non-ASCII foldcase.
+    t->append("(?i:");
+    AppendCCRange(t, r, r);
+    t->append(")");
   } else if (foldcase && 'a' <= r && r <= 'z') {
     r -= 'a' - 'A';
     t->append(1, '[');
